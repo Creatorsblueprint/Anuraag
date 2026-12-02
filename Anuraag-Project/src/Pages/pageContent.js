@@ -354,7 +354,7 @@ export const PAGE_CONTENT = {
     eyebrow: 'Insights',
     title: 'Articles and ideas',
     hero: { src: '/heroes/insights.jpg', alt: 'Dr. Anuraag Guglaani at the India Global Forum' },
-    text: 'Articles on family business, leadership and governance are being added to this page. Leave your email to get a monthly update when new ones are published.',
+    text: 'News, recent highlights and upcoming events are below. Articles on family business, leadership and governance are being added too. Leave your email to get a monthly update.',
     form: {
       source: 'updates',
       consentLabel: 'I agree to receive email updates from Dr. Anuraag Guglaani. I can unsubscribe at any time.',

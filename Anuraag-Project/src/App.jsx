@@ -20,6 +20,7 @@ import ContentPage from './Pages/ContentPage';
 import { PAGE_CONTENT } from './Pages/pageContent';
 import PreviewSignup from './Pages/PreviewSignup';
 import PhotoGallery from './Pages/PhotoGallery';
+import Updates from './Pages/Updates';
 import { BOOK_ON_STAGE, IN_GOOD_COMPANY } from './Pages/photoGalleries';
 import EventBanner from './EventPromo/EventBanner';
 import EventCard from './EventPromo/EventCard';
@@ -78,6 +79,16 @@ function renderPage(page) {
         <ContentPage content={content} />
         <Falcons />
         <Videos />
+      </>
+    );
+  }
+
+  // Insights: the sign-up page, then news and upcoming events (December 2026).
+  if (page === 'insights') {
+    return (
+      <>
+        <PlaceholderPage content={content} />
+        <Updates />
       </>
     );
   }

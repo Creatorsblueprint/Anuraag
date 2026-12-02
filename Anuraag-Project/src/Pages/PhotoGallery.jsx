@@ -24,7 +24,8 @@ import styles from './PhotoGallery.module.css';
  * The pop-up is the browser's own <dialog> element: showModal() dims the
  * page behind it, and the Esc key closes it without any extra code.
  */
-function VideoCard({ video }) {
+// Also used by Updates.jsx (news on the Insights page), hence "export".
+export function VideoCard({ video }) {
   // useRef gives us a handle on the <dialog> and <video> elements, so the
   // buttons can open and close the pop-up and start or stop the video.
   const dialogRef = useRef(null);
