@@ -16,6 +16,8 @@
 //              quote: { text, name, role } (role is optional)
 //   form    - settings for a form under the text (see LeadForm.jsx); optional
 //   comingSoon - a short note in a dashed box about something still to come; optional
+//   booking - a box with a button to an online booking page; optional:
+//             { heading, text, label, url }
 //   cta     - the button: its label and where it goes (leave out for no button)
 export const PAGE_CONTENT = {
   speaking: {
@@ -474,7 +476,13 @@ export const PAGE_CONTENT = {
       successTitle: 'Message sent.',
       successText: 'Thank you. The team will reply to you by email.'
     },
-    comingSoon: 'Online booking for consultations is being added to this page.',
+    // Zoho Bookings page for consultations (link sent 2 December 2026).
+    booking: {
+      heading: 'Prefer to talk?',
+      text: 'Pick a time that suits you and book a consultation online.',
+      label: 'Book a consultation',
+      url: 'https://zbooking.us/rahiE'
+    },
     cta: { label: 'Message on LinkedIn', to: 'https://www.linkedin.com/in/anuraagguglaani', external: true }
   }
 };

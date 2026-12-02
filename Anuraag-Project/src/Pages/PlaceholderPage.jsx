@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { fadeInUp } from '../animations';
 import Link from '../router/Link';
+import { trackCtaClick } from '../utils/analytics';
 import LeadForm from './LeadForm';
 import PageHeader from './PageHeader';
 import styles from './PlaceholderPage.module.css';
@@ -12,11 +13,13 @@ import styles from './PlaceholderPage.module.css';
  *
  * Props:
  *   content - one entry from pageContent.js:
- *             { eyebrow, title, text, hero, form, comingSoon, cta }
+ *             { eyebrow, title, text, hero, form, comingSoon, booking, cta }
+ *             booking - optional box with a button to an online booking
+ *                       page: { heading, text, label, url }
  *             hero - optional photo beside the heading: { src, alt }
  */
 export default function PlaceholderPage({ content }) {
-  const { eyebrow, title, text, hero, form, comingSoon, cta } = content;
+  const { eyebrow, title, text, hero, form, comingSoon, booking, cta } = content;
 
   // The form, the "coming soon" note and the button, kept together in one
   // piece ("<>...</>" groups them without adding an extra box to the page).
@@ -33,6 +36,26 @@ export default function PlaceholderPage({ content }) {
       {/* Optional note about something that is still to come
           (e.g. online booking on the Contact page). */}
       {comingSoon && <p className={styles.comingSoon}>{comingSoon}</p>}
+
+      {/* Optional online booking box (Contact page). The booking page is
+          on Zoho Bookings, so it opens in a new tab; the click is also
+          recorded in analytics. */}
+      {booking && (
+        <div className={styles.booking}>
+          <p className={styles.bookingHeading}>{booking.heading}</p>
+          <p className={styles.bookingText}>{booking.text}</p>
+          <a
+            href={booking.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.button}
+            onClick={() => trackCtaClick(booking.label, 'contact_booking', booking.url)}
+          >
+            <span>{booking.label}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      )}
 
       {/* A link to another website opens in a new tab; a link to one of our
           own pages uses <Link> so the site does not reload. */}
