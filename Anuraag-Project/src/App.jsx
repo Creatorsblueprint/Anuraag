@@ -21,6 +21,8 @@ import { PAGE_CONTENT } from './Pages/pageContent';
 import PreviewSignup from './Pages/PreviewSignup';
 import PhotoGallery from './Pages/PhotoGallery';
 import Updates from './Pages/Updates';
+import ContactPage from './Pages/ContactPage';
+import WelcomePopup from './Promo/WelcomePopup';
 import { BOOK_ON_STAGE, IN_GOOD_COMPANY } from './Pages/photoGalleries';
 import EventBanner from './EventPromo/EventBanner';
 import EventCard from './EventPromo/EventCard';
@@ -81,6 +83,11 @@ function renderPage(page) {
         <Videos />
       </>
     );
+  }
+
+  // Contact: paid consultations first, then general enquiries (December 2026).
+  if (page === 'contact') {
+    return <ContactPage content={content} />;
   }
 
   // Insights: the sign-up page, then news and upcoming events (December 2026).
@@ -205,6 +212,8 @@ export default function App() {
           (that page returns earlier, above). Both hide after the event. */}
       <EventBanner />
       <EventPopup />
+      {/* One-time welcome pop-up: consultations and the book */}
+      <WelcomePopup page={page} />
       <Nav currentPath={path} />
       {/* key={page} makes React build the page fresh when the page changes,
           so entrance animations play again and old page state is not kept. */}

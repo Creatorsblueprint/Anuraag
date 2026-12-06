@@ -1,0 +1,190 @@
+/* Styles for WelcomePopup.jsx (same look as the event pop-up). Uses the
+   shared design tokens from index.css, so it follows the dark and light
+   themes automatically. */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000; /* above the header and the floating book bar */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: var(--color-modal-overlay);
+}
+
+/* Photo on the left, offers on the right */
+.popup {
+  position: relative;
+  width: 100%;
+  max-width: 760px;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-gold-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-subtle);
+}
+
+.portrait {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  padding: 32px 30px 24px;
+}
+
+/* Small gold label above the heading (same style as the other pages) */
+.eyebrow {
+  color: var(--color-gold);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.3px;
+  line-height: 1.5;
+  margin: 0 0 10px;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--color-text-primary);
+  margin: 0 0 18px;
+  padding-right: 28px; /* keeps clear of the close button */
+}
+
+/* One offer (consultation or book) in a light card */
+.offer {
+  padding: 16px 16px 18px;
+  margin: 0 0 12px;
+  background: var(--color-surface-card);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+}
+
+/* The book offer: small cover beside the text */
+.bookOffer {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.cover {
+  width: 58px;
+  flex-shrink: 0;
+  border-radius: 4px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+.offerTitle {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.offerText {
+  margin: 0 0 12px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--color-text-secondary);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Gold pill button, same look as the main button in the header */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 18px;
+  background: linear-gradient(135deg, #e4c988 0%, #c7a967 100%);
+  color: #0b0c09;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1px solid rgba(255, 235, 185, 0.4);
+  border-radius: var(--radius-pill);
+  transition: all 0.25s ease;
+}
+
+.button:hover {
+  background: linear-gradient(135deg, #f0dcab 0%, #d8be80 100%);
+}
+
+.textLink {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--color-gold);
+  text-decoration: none;
+}
+
+.textLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.later {
+  align-self: center;
+  margin-top: 6px;
+  padding: 4px 0;
+  background: none;
+  border: none;
+  color: var(--color-text-muted);
+  font-size: 13px;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Round close button in the top right corner */
+.close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 1;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-glass);
+  color: var(--color-text-primary);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* Phones: no photo, everything in one column */
+@media (max-width: 700px) {
+  .popup {
+    grid-template-columns: 1fr;
+    max-width: 440px;
+  }
+
+  .portrait {
+    display: none;
+  }
+
+  .body {
+    padding: 26px 20px 18px;
+  }
+
+  .title {
+    font-size: 20px;
+  }
+}

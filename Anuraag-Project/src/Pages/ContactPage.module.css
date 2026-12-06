@@ -1,0 +1,224 @@
+/* Styles for ContactPage.jsx. Uses the shared design tokens from index.css,
+   so it follows the dark and light themes automatically. */
+
+.section {
+  display: flex;
+  justify-content: center;
+  padding: 96px 24px;
+}
+
+/* Second section: slightly different background and a line above, so the
+   two parts of the page are clearly separate */
+.tinted {
+  background: var(--color-surface-card);
+  border-top: 1px solid var(--color-line);
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1080px;
+}
+
+/* Booking: text and options on the left, photo on the right */
+.bookingGrid {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 56px;
+  align-items: center;
+}
+
+/* Enquiries: text on the left, form on the right */
+.enquiryGrid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 56px;
+  align-items: start;
+}
+
+/* Small gold label above a heading (same style as the other pages) */
+.eyebrow {
+  color: var(--color-gold);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.3px;
+  line-height: 1.5;
+  margin: 0 0 16px;
+}
+
+.title {
+  font-size: clamp(30px, 4vw, 46px);
+  font-weight: 500;
+  letter-spacing: -1px;
+  line-height: 1.15;
+  color: var(--color-text-primary);
+  margin: 0 0 18px;
+}
+
+.subtitle {
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 500;
+  letter-spacing: -0.6px;
+  line-height: 1.2;
+  color: var(--color-text-primary);
+  margin: 0 0 16px;
+}
+
+.intro {
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--color-text-secondary);
+  margin: 0 0 28px;
+}
+
+/* ---- The two consultation cards ---- */
+
+.options {
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.option {
+  display: flex;
+  flex-direction: column;
+  padding: 24px 22px;
+  background: var(--color-surface-card);
+  border: 1px solid var(--color-gold-border);
+  border-radius: var(--radius-md);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.option:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-gold);
+}
+
+.optionLength {
+  margin: 0 0 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.optionPrice {
+  margin: 0 0 10px;
+  font-size: 36px;
+  font-weight: 600;
+  letter-spacing: -1px;
+  line-height: 1.1;
+  color: var(--color-text-primary);
+}
+
+/* flex: 1 pushes the buttons to the same height in both cards */
+.optionText {
+  flex: 1;
+  margin: 0 0 20px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+.facts {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--color-text-muted);
+}
+
+/* ---- Buttons ---- */
+
+/* Gold pill button, same look as the main button in the header */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 22px;
+  background: linear-gradient(135deg, #e4c988 0%, #c7a967 100%);
+  color: #0b0c09;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-decoration: none;
+  border: 1px solid rgba(255, 235, 185, 0.4);
+  border-radius: var(--radius-pill);
+  box-shadow: 0 6px 20px rgba(199, 169, 103, 0.3);
+  transition: all 0.25s ease;
+}
+
+.button:hover {
+  background: linear-gradient(135deg, #f0dcab 0%, #d8be80 100%);
+  box-shadow: 0 8px 28px rgba(199, 169, 103, 0.5);
+}
+
+/* Quieter outlined button (LinkedIn) */
+.outlineButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 22px;
+  color: var(--color-gold);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1px solid var(--color-gold-border);
+  border-radius: var(--radius-pill);
+  transition: background 0.25s ease;
+}
+
+.outlineButton:hover {
+  background: var(--color-surface-glass);
+}
+
+/* ---- Photo ---- */
+
+/* Gold frame around the photo, like the other inner pages */
+.photoFrame {
+  border-radius: var(--radius-lg);
+  padding: 8px;
+  border: 1px solid var(--color-gold-border);
+  background: var(--color-surface-card);
+  box-shadow: var(--shadow-gold);
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: calc(var(--radius-lg) - 6px);
+}
+
+/* ---- Smaller screens ---- */
+
+/* Tablets and phones: one column. The photo is left out so the booking
+   options are the first thing visitors see. */
+@media (max-width: 900px) {
+  .bookingGrid,
+  .enquiryGrid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .photoFrame {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .section {
+    padding: 56px 20px;
+  }
+
+  .options {
+    grid-template-columns: 1fr;
+  }
+
+  .optionPrice {
+    font-size: 30px;
+  }
+}

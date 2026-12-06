@@ -16,8 +16,6 @@
 //              quote: { text, name, role } (role is optional)
 //   form    - settings for a form under the text (see LeadForm.jsx); optional
 //   comingSoon - a short note in a dashed box about something still to come; optional
-//   booking - a box with buttons that open Calendly booking pages; optional:
-//             { heading, text, options: [{ label, url }] }
 //   cta     - the button: its label and where it goes (leave out for no button)
 export const PAGE_CONTENT = {
   speaking: {
@@ -476,18 +474,8 @@ export const PAGE_CONTENT = {
       successTitle: 'Message sent.',
       successText: 'Thank you. The team will reply to you by email.'
     },
-    // Paid consultations on Calendly (December 2026; replaced the earlier
-    // Zoho Bookings link). Each button opens its booking page in Calendly's
-    // pop-up; Calendly takes the payment through Stripe. Prices set by the
-    // team, in USD.
-    booking: {
-      heading: 'Prefer to talk?',
-      text: 'Book a one-on-one video consultation with Dr. Guglaani at a time that suits you. Prices in USD.',
-      options: [
-        { label: '30 min · $139', url: 'https://calendly.com/anuraagguglaani-avto/30-minute-consultation-with-dr-anuraag-guglaani' },
-        { label: '60 min · $219', url: 'https://calendly.com/anuraagguglaani-avto/60-minute-consultation-with-dr-anuraag-guglaani' }
-      ]
-    },
+    // The Contact page is drawn by ContactPage.jsx: paid consultations first
+    // (from consultations.js), then this form for general enquiries.
     cta: { label: 'Message on LinkedIn', to: 'https://www.linkedin.com/in/anuraagguglaani', external: true }
   }
 };
