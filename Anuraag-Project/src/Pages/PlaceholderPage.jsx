@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { fadeInUp } from '../animations';
 import Link from '../router/Link';
 import { trackCtaClick } from '../utils/analytics';
+import { openCalendlyPopup } from '../utils/calendly';
 import LeadForm from './LeadForm';
 import PageHeader from './PageHeader';
 import styles from './PlaceholderPage.module.css';
@@ -14,8 +15,8 @@ import styles from './PlaceholderPage.module.css';
  * Props:
  *   content - one entry from pageContent.js:
  *             { eyebrow, title, text, hero, form, comingSoon, booking, cta }
- *             booking - optional box with a button to an online booking
- *                       page: { heading, text, label, url }
+ *             booking - optional box with buttons that open Calendly
+ *                       booking pages: { heading, text, options: [{ label, url }] }
  *             hero - optional photo beside the heading: { src, alt }
  */
 export default function PlaceholderPage({ content }) {
@@ -37,23 +38,32 @@ export default function PlaceholderPage({ content }) {
           (e.g. online booking on the Contact page). */}
       {comingSoon && <p className={styles.comingSoon}>{comingSoon}</p>}
 
-      {/* Optional online booking box (Contact page). The booking page is
-          on Zoho Bookings, so it opens in a new tab; the click is also
-          recorded in analytics. */}
+      {/* Optional online booking box (Contact page): one button per
+          booking option. A click opens that Calendly booking page in a
+          pop-up (see utils/calendly.js) and is recorded in analytics.
+          The buttons are real links, so "open in new tab" still works. */}
       {booking && (
         <div className={styles.booking}>
           <p className={styles.bookingHeading}>{booking.heading}</p>
           <p className={styles.bookingText}>{booking.text}</p>
-          <a
-            href={booking.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.button}
-            onClick={() => trackCtaClick(booking.label, 'contact_booking', booking.url)}
-          >
-            <span>{booking.label}</span>
-            <span aria-hidden="true">↗</span>
-          </a>
+          <div className={styles.bookingButtons}>
+            {booking.options.map((option) => (
+              <a
+                key={option.url}
+                href={option.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.button}
+                onClick={(event) => {
+                  event.preventDefault(); // open the pop-up instead of a new tab
+                  trackCtaClick(option.label, 'contact_booking', option.url);
+                  openCalendlyPopup(option.url);
+                }}
+              >
+                {option.label}
+              </a>
+            ))}
+          </div>
         </div>
       )}
 

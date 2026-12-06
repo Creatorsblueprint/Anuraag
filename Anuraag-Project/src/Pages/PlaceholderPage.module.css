@@ -89,6 +89,14 @@
   color: var(--color-text-secondary);
 }
 
+/* The booking buttons side by side, wrapping onto two lines on narrow phones */
+.bookingButtons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
 /* A section inside a longer page (the preview sign-up on the Book page):
    same centred layout as .page, with a line above to separate it. */
 .band {
