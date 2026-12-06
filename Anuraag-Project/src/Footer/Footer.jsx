@@ -93,17 +93,17 @@ export default function Footer() {
           ))}
         </nav>
 
-        {/* Developer Tag on a Dedicated Centered Line Above Copyright */}
+        {/* Subtle Studio Credit Above Copyright */}
         <div className={styles.creditLine}>
           <span className={styles.developerCredit}>
-            Developed By{' '}
             <a
-              href="https://www.creatorsblueprint.io/"
+              href="https://daydream.ae"
               target="_blank"
               rel="noopener noreferrer"
               className={styles.creditLink}
+              style={{ opacity: 0.72 }}
             >
-              Creators Blueprint
+              Built by Daydream
             </a>
           </span>
         </div>
