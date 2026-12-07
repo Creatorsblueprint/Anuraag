@@ -14,14 +14,14 @@ export const CONSULTATIONS = [
     minutes: 30,
     price: '$139',
     label: '30 min · $139',
-    text: 'A focused session on one business, leadership or family business question.',
+    text: 'A focused session where we work through one business, leadership or family business question.',
     url: 'https://calendly.com/anuraagguglaani-avto/30-minute-consultation-with-dr-anuraag-guglaani'
   },
   {
     minutes: 60,
     price: '$219',
     label: '60 min · $219',
-    text: 'Time for a deeper look at your strategy, growth, governance or succession.',
+    text: 'Time for us to look in depth at your strategy, growth, governance or succession.',
     url: 'https://calendly.com/anuraagguglaani-avto/60-minute-consultation-with-dr-anuraag-guglaani'
   }
 ];

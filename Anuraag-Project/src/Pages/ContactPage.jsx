@@ -39,13 +39,14 @@ export default function ContactPage({ content }) {
         <motion.div className={`${styles.wrap} ${styles.bookingGrid}`} {...reveal}>
           <div>
             <p className={styles.eyebrow}>CONTACT · CONSULTATIONS</p>
-            <h1 className={styles.title} id="contact-title">Book a consultation</h1>
+            <h1 className={styles.title} id="contact-title">Book a consultation with me</h1>
             <p className={styles.intro}>
-              A one-on-one video call with Dr. Anuraag Guglaani on your business, leadership or family
+              A one-on-one video call with me on your business, leadership or family
               business questions. Pick a length, choose a time that suits you and pay securely online.
             </p>
 
-            {/* One card per option: length, price, one line, button */}
+            {/* One card per option: length, price, one line, button. The text here
+                is in the first person (client request, December 2026). */}
             <ul className={styles.options}>
               {CONSULTATIONS.map((option) => (
                 <li className={styles.option} key={option.url}>
