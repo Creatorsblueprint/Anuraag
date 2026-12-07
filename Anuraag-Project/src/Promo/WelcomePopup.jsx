@@ -9,7 +9,8 @@ import styles from './WelcomePopup.module.css';
 
 // WelcomePopup — a one-time pop-up for new visitors (December 2026), built
 // like the book launch event pop-up but about the two things the site now
-// sells: paid consultations and the book.
+// sells: paid consultations and the book. Written in the first person
+// (client request, December 2026): Dr. Guglaani speaking to the visitor.
 //
 // It appears a few seconds after the visitor lands, once per browser, and
 // not on the pages where it would get in the way (Contact already shows the
@@ -100,15 +101,15 @@ export default function WelcomePopup({ page }) {
         <img className={styles.portrait} src="/heroes/contact.jpg" alt="" />
 
         <div className={styles.body}>
-          <p className={styles.eyebrow}>WORK WITH DR. GUGLAANI</p>
+          <p className={styles.eyebrow}>WORK WITH ME</p>
           <h2 className={styles.title} id="welcome-popup-title">
-            Talk to Dr. Anuraag Guglaani, or read his story
+            Let’s talk about your business, or read my story
           </h2>
 
           {/* Offer 1: consultations */}
           <div className={styles.offer}>
-            <p className={styles.offerTitle}>One-on-one consultation</p>
-            <p className={styles.offerText}>A private video call on your business, leadership or family business.</p>
+            <p className={styles.offerTitle}>A one-on-one consultation with me</p>
+            <p className={styles.offerText}>A private video call where we work through your business, leadership or family business question together.</p>
             <div className={styles.buttons}>
               {CONSULTATIONS.map((option) => (
                 <a
@@ -130,7 +131,7 @@ export default function WelcomePopup({ page }) {
             <img className={styles.cover} src="/client_images/book_cover_front.jpg" alt="" />
             <div>
               <p className={styles.offerTitle}>{strikeNot('You Will Not Fly')}</p>
-              <p className={styles.offerText}>His new book, in hardcover, paperback and digital editions.</p>
+              <p className={styles.offerText}>My new book, in hardcover, paperback and digital editions.</p>
               <Link
                 to="/book#purchase"
                 className={styles.textLink}
