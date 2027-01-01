@@ -11,7 +11,7 @@ export const PAGES = {
   book: { page: 'book', title: 'The Book | Dr. Anuraag Guglaani' },
   insights: { page: 'insights', title: 'Insights | Dr. Anuraag Guglaani' },
   'media-kit': { page: 'media-kit', title: 'Media Kit | Dr. Anuraag Guglaani' },
-  contact: { page: 'contact', title: 'Contact | Dr. Anuraag Guglaani' },
+  contact: { page: 'contact', title: 'Book a Consultation | Dr. Anuraag Guglaani' },
   // Same title as the event page sets for itself (EventPage.jsx) and as the
   // shared-link preview uses (vite-plugin-event-page.js). Keep the three in step.
   event: { page: 'event', title: 'Virtual Book Launch & World Record Attempt | Dr. Anuraag Guglaani' }

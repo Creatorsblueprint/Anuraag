@@ -4,6 +4,36 @@
  * GA4 Measurement ID: G-G405K3FG0R
  */
 
+// The two GA4 streams (both configured in index.html).
+const GA4_MAIN = 'G-G405K3FG0R'; // the original stream, fed by Google Tag Manager
+const GA4_SECOND = 'G-CSH4THP39Y'; // second stream added December 2026
+
+// Events that the Tag Manager container (GTM-WXQ6PNND) already forwards to
+// GA4_MAIN, with the GA4 event name it sends. Checked against the live
+// container in January 2027. If a tag is added or removed in Tag Manager,
+// update this list, or that event will be counted twice or not at all.
+const FORWARDED_BY_GTM = {
+  virtual_page_view: 'page_view',
+  cta_click: 'cta_click',
+  book_purchase_intent: 'book_purchase_intent',
+  begin_checkout: 'begin_checkout',
+  purchase: 'purchase'
+};
+
+// Sends one event straight to GA4 with gtag (loaded in index.html):
+// - events Tag Manager already forwards go only to the second stream;
+// - every other event (e.g. generate_lead) goes to both streams, because
+//   Tag Manager has no tag for it.
+// So each stream receives each event exactly once.
+const sendToGa4 = ({ event, ...params }) => {
+  if (typeof window.gtag !== 'function' || !event) return;
+  const forwardedAs = FORWARDED_BY_GTM[event];
+  window.gtag('event', forwardedAs || event, {
+    ...params,
+    send_to: forwardedAs ? GA4_SECOND : [GA4_MAIN, GA4_SECOND]
+  });
+};
+
 export const pushToDataLayer = (eventData) => {
   if (typeof window !== 'undefined') {
     window.dataLayer = window.dataLayer || [];
@@ -11,6 +41,7 @@ export const pushToDataLayer = (eventData) => {
       ...eventData,
       timestamp: new Date().toISOString()
     });
+    sendToGa4(eventData);
     if (import.meta.env?.DEV) {
       console.log('[Analytics Event]', eventData);
     }
@@ -59,6 +90,51 @@ export const trackCtaClick = (ctaLabel, ctaLocation, targetUrl = '') => {
     cta_label: ctaLabel,
     cta_location: ctaLocation,
     cta_target: targetUrl
+  });
+};
+
+/**
+ * Track a lead form that was sent successfully (GA4 recommended event
+ * "generate_lead", to be marked as a key event in GA4). Called only after the
+ * backend accepted the form, so failed attempts are not counted.
+ * No personal details (name, email, message) are sent to analytics.
+ * @param {string} formSource - which form: 'contact', 'preview', 'updates', 'speaking'...
+ */
+export const trackLead = (formSource) => {
+  pushToDataLayer({
+    event: 'generate_lead',
+    form_source: formSource
+  });
+};
+
+/**
+ * Track a click on a paid consultation button (opens Calendly). Sent as its
+ * own event so it can be marked as a key event in GA4.
+ * @param {object} option - one entry from Pages/consultations.js
+ * @param {string} location - where the button is ('contact_booking', 'welcome_popup')
+ */
+export const trackConsultationBookingClick = (option, location) => {
+  pushToDataLayer({
+    event: 'consultation_booking_click',
+    consultation_minutes: option.minutes,
+    consultation_price: option.price,
+    cta_location: location,
+    cta_target: option.url
+  });
+};
+
+/**
+ * Track a click on a link to another website (e.g. adamglobal.ae).
+ * @param {string} linkName - what the link is ('ADAM Global')
+ * @param {string} url - where it goes
+ * @param {string} linkLocation - where on our site it was clicked
+ */
+export const trackOutboundClick = (linkName, url, linkLocation) => {
+  pushToDataLayer({
+    event: 'outbound_click',
+    link_name: linkName,
+    link_url: url,
+    link_location: linkLocation
   });
 };
 

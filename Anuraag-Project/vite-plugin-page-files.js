@@ -30,7 +30,7 @@ const DESCRIPTIONS = {
   book: 'You Will Not Fly: Grounded at Twenty, Airborne Ever Since. The book by Dr. Anuraag Guglaani.',
   insights: 'Articles and updates from Dr. Anuraag Guglaani on family business, leadership and governance.',
   'media-kit': 'Biography, honours and awards of Dr. Anuraag Guglaani for press and event organisers.',
-  contact: 'Get in touch with Dr. Anuraag Guglaani for speaking, advisory and media enquiries.'
+  contact: 'Book a paid one-on-one video consultation with Dr. Anuraag Guglaani, family business advisor in Dubai, or send a speaking, board or media enquiry.'
 };
 
 // Makes text safe to place inside an HTML attribute or tag ("&" -> "&amp;").

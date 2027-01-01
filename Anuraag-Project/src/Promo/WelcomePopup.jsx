@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import Link from '../router/Link';
 import { isEventPromoActive } from '../EventPromo/eventPromo';
 import { CONSULTATIONS } from '../Pages/consultations';
-import { trackCtaClick } from '../utils/analytics';
+import { trackCtaClick, trackConsultationBookingClick } from '../utils/analytics';
 import { openCalendlyPopup } from '../utils/calendly';
 import { strikeNot } from '../utils/strikeNot';
 import styles from './WelcomePopup.module.css';
@@ -78,6 +78,7 @@ export default function WelcomePopup({ page }) {
   function book(event, option) {
     event.preventDefault();
     trackCtaClick(option.label, 'welcome_popup', option.url);
+    trackConsultationBookingClick(option, 'welcome_popup'); // GA4 key event
     close();
     openCalendlyPopup(option.url);
   }

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { trackLead } from '../utils/analytics';
 import styles from './LeadForm.module.css';
 
 // Same email pattern the other forms on the site use.
@@ -173,6 +174,7 @@ export default function LeadForm({
       const data = await res.json().catch(() => ({}));
 
       if (res.ok) {
+        trackLead(source); // GA4 "generate_lead" (no personal details sent)
         setIsSent(true); // swap the form for the thank-you message
         return;
       }

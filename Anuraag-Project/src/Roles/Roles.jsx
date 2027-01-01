@@ -1,7 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { fadeInUp, staggerContainer } from '../animations';
+import { trackOutboundClick } from '../utils/analytics';
 import styles from './Roles.module.css';
+
+// ADAM Global's website (linked from the Group CEO card).
+const ADAM_GLOBAL_URL = 'https://www.adamglobal.ae/';
 
 export default function Roles() {
   const [activeTab, setActiveTab] = useState('corporate');
@@ -119,6 +123,16 @@ export default function Roles() {
                     <span className={styles.roleCategory}>GROUP CEO &amp; BOARD MEMBER</span>
                     <h3>ADAM Global &amp; ADAM Global Network</h3>
                     <p>Executive leadership and global board governance across ADAM Global and its international network spanning multi-disciplinary professional practices.</p>
+                    {/* Link to the firm's site; clicks are tracked as "outbound_click" */}
+                    <a
+                      className={styles.roleLink}
+                      href={ADAM_GLOBAL_URL}
+                      target="_blank"
+                      rel="noopener"
+                      onClick={() => trackOutboundClick('ADAM Global', ADAM_GLOBAL_URL, 'about_roles')}
+                    >
+                      adamglobal.ae <span aria-hidden="true">↗</span>
+                    </a>
                   </div>
 
                   <div className={styles.roleCard}>

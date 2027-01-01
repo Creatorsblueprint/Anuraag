@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { fadeInUp } from '../animations';
-import { trackCtaClick } from '../utils/analytics';
+import { trackCtaClick, trackConsultationBookingClick } from '../utils/analytics';
 import { openCalendlyPopup } from '../utils/calendly';
 import { CONSULTATIONS, CONSULTATION_FACTS } from './consultations';
 import LeadForm from './LeadForm';
@@ -26,6 +26,7 @@ const reveal = { variants: fadeInUp, initial: 'hidden', animate: 'visible' };
 function bookConsultation(event, option) {
   event.preventDefault();
   trackCtaClick(option.label, 'contact_booking', option.url);
+  trackConsultationBookingClick(option, 'contact_booking'); // GA4 key event
   openCalendlyPopup(option.url);
 }
 
