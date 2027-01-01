@@ -121,8 +121,11 @@
     gtag('config', 'G-G405K3FG0R', {
       send_page_view: false
     });
+    // Second stream: Tag Manager does not feed it, so it counts the first page
+    // view itself. Later page changes and events reach it from
+    // src/utils/analytics.js (sendToGa4).
     gtag('config', 'G-CSH4THP39Y', {
-      send_page_view: false
+      send_page_view: true
     });
   </script>
 
@@ -136,8 +139,8 @@
       } catch (e) {}
     })();
   </script>
-  <script type="module" crossorigin src="/assets/index-SnR6SRO0.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-DRzcuc5p.css">
+  <script type="module" crossorigin src="/assets/index-CPd1_rTL.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-ByoKxS58.css">
 </head>
 
 <body>
