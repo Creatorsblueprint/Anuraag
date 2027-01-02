@@ -25,9 +25,12 @@ const FORWARDED_BY_GTM = {
 // - every other event (e.g. generate_lead) goes to both streams, because
 //   Tag Manager has no tag for it.
 // So each stream receives each event exactly once.
-const sendToGa4 = ({ event, ...params }) => {
+const sendToGa4 = ({ event, ecommerce, ...params }) => {
   if (typeof window.gtag !== 'function' || !event) return;
   const forwardedAs = FORWARDED_BY_GTM[event];
+  // gtag cannot read the dataLayer-style "ecommerce" object (GA4 got the text
+  // "[object Object]"), so pass its product list as gtag's own "items" field.
+  if (ecommerce?.items) params.items = ecommerce.items;
   window.gtag('event', forwardedAs || event, {
     ...params,
     send_to: forwardedAs ? GA4_SECOND : [GA4_MAIN, GA4_SECOND]
