@@ -1,6 +1,8 @@
 import fs from 'fs';
 import path from 'path';
 import { PAGES } from './src/router/routes.js';
+import { PAGE_CONTENT } from './src/Pages/pageContent.js';
+import { CONSULTATIONS, CONSULTATION_FACTS, CONSULTATION_INTRO } from './src/Pages/consultations.js';
 
 // Runs after "npm run build". Two jobs:
 //
@@ -32,6 +34,136 @@ const DESCRIPTIONS = {
   'media-kit': 'Biography, honours and awards of Dr. Anuraag Guglaani for press and event organisers.',
   contact: 'Book a paid one-on-one video consultation with Dr. Anuraag Guglaani, family business advisor in Dubai, or send a speaking, board or media enquiry.'
 };
+
+// The Person schema already in index.html (copied into every page file).
+// Each Service below names him as its provider by this id.
+const PERSON_ID = `${SITE}/#person`;
+
+// Service schema (structured data for Google, January 2027) for the pages
+// that offer a service. Every text comes from what the page itself shows
+// (pageContent.js, consultations.js), so the schema never says something the
+// visitor cannot read. Returns null for pages without a service.
+function serviceSchemaFor(address) {
+  const url = `${SITE}/${address}`;
+  const content = PAGE_CONTENT[address] || {};
+  const base = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${url}#service`,
+    url,
+    provider: { '@id': PERSON_ID }
+  };
+
+  if (address === 'contact') {
+    return {
+      ...base,
+      name: 'One-on-one video consultation with Dr. Anuraag Guglaani',
+      description: CONSULTATION_INTRO,
+      availableChannel: { '@type': 'ServiceChannel', name: CONSULTATION_FACTS[0] }, // "Video call on Google Meet"
+      offers: CONSULTATIONS.map((option) => ({
+        '@type': 'Offer',
+        name: `${option.minutes}-minute consultation`,
+        description: option.text,
+        price: option.price.replace(/[^0-9.]/g, ''), // "$139" -> "139"
+        priceCurrency: 'USD',
+        url: option.url
+      }))
+    };
+  }
+
+  if (address === 'board-advisory') {
+    return {
+      ...base,
+      name: content.title, // "Board and advisory roles"
+      description: content.text,
+      serviceType: ['Board member', 'Chairperson', 'Board advisor', 'Directorship mentoring'],
+      areaServed: ['Middle East', 'Africa', 'Asia', 'North America']
+    };
+  }
+
+  if (address === 'speaking') {
+    // The "Topics" cards on the Speaking page.
+    const topics = (content.sections || []).find((section) => section.heading === 'Topics');
+    return {
+      ...base,
+      name: content.title, // "Keynotes, panels and juries"
+      description: content.text,
+      serviceType: 'Keynote speaking',
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: topics ? topics.heading : 'Topics', // the section heading on the page
+        itemListElement: (topics ? topics.items : []).map((topic) => ({
+          '@type': 'Offer',
+          itemOffered: { '@type': 'Service', name: topic.title, description: topic.text }
+        }))
+      }
+    };
+  }
+
+  return null;
+}
+
+// The plain-HTML copy inside <div id="root"> (for visitors and crawlers that
+// do not run JavaScript; React replaces it on load) is the home page's text
+// in index.html. Each inner page gets its own <main> here instead, so a
+// no-JavaScript fetch of /speaking shows the Speaking page, not the home page.
+//   - pages with text in pageContent.js: their label, heading and text;
+//   - Contact: its booking heading, intro and the two options;
+//   - About and Book: the matching sections of the home copy (ids below).
+const SECTIONS_FROM_HOME_COPY = {
+  about: ['story', 'expertise', 'roles', 'recognition'],
+  book: ['book']
+};
+
+const SHELL_STYLE = 'max-width:1320px;margin:0 auto;padding:60px 20px;';
+
+function staticMainFor(address, html) {
+  if (SECTIONS_FROM_HOME_COPY[address]) {
+    const sections = SECTIONS_FROM_HOME_COPY[address]
+      .map((id) => (html.match(new RegExp(`<section id="${id}"[\\s\\S]*?</section>`)) || [''])[0])
+      .filter(Boolean)
+      // The first section's heading becomes the page's h1.
+      .map((section, i) => (i === 0 ? section.replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/, '<h1$1>$2</h1>') : section));
+    return sections.length ? `<main>\n      ${sections.join('\n\n      ')}\n    </main>` : null;
+  }
+
+  if (address === 'contact') {
+    const options = CONSULTATIONS.map(
+      (option) => `<li><a href="${option.url}">${option.minutes} minutes · ${escapeHtml(option.price)}</a>: ${escapeHtml(option.text)}</li>`
+    ).join('\n          ');
+    return `<main>
+      <section id="book-a-consultation" style="${SHELL_STYLE}">
+        <p>CONTACT · CONSULTATIONS</p>
+        <h1>Book a consultation with me</h1>
+        <p>${escapeHtml(CONSULTATION_INTRO)}</p>
+        <ul>
+          ${options}
+        </ul>
+        <p>${escapeHtml(CONSULTATION_FACTS.join(' · '))}</p>
+      </section>
+    </main>`;
+  }
+
+  const content = PAGE_CONTENT[address];
+  if (content && content.title) {
+    return `<main>
+      <section style="${SHELL_STYLE}">
+        <p>${escapeHtml((content.eyebrow || '').toUpperCase())}</p>
+        <h1>${escapeHtml(content.title)}</h1>
+        <p>${escapeHtml(content.text || '')}</p>
+      </section>
+    </main>`;
+  }
+
+  return null; // keep the home copy
+}
+
+// A <script> tag holding one schema. "<" is written as \u003c so no text
+// inside can end the script early.
+function schemaScriptTag(schema) {
+  const json = JSON.stringify(schema, null, 2).replace(/</g, '\\u003c');
+  return `  <script type="application/ld+json">\n${json}\n  </script>\n`;
+}
 
 // Makes text safe to place inside an HTML attribute or tag ("&" -> "&amp;").
 function escapeHtml(text) {
@@ -72,6 +204,18 @@ export default function pageFilesPlugin() {
           pageHtml = replaceTag(pageHtml, /<meta\s+name="description"[\s\S]*?\/>/, `<meta name="description" content="${description}" />`);
           pageHtml = replaceTag(pageHtml, /<meta\s+property="og:description"[\s\S]*?\/>/, `<meta property="og:description" content="${description}" />`);
           pageHtml = replaceTag(pageHtml, /<meta\s+name="twitter:description"[\s\S]*?\/>/, `<meta name="twitter:description" content="${description}" />`);
+        }
+
+        // This page's own text in the no-JavaScript copy (see staticMainFor).
+        const staticMain = staticMainFor(address, html);
+        if (staticMain) {
+          pageHtml = pageHtml.replace(/<main>[\s\S]*?<\/main>/, () => staticMain);
+        }
+
+        // Service schema for pages that offer one, placed just before </head>.
+        const service = serviceSchemaFor(address);
+        if (service) {
+          pageHtml = pageHtml.replace('</head>', `${schemaScriptTag(service)}</head>`);
         }
 
         const dir = path.resolve('dist', address);

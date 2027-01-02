@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { fadeInUp } from '../animations';
 import { trackCtaClick, trackConsultationBookingClick } from '../utils/analytics';
 import { openCalendlyPopup } from '../utils/calendly';
-import { CONSULTATIONS, CONSULTATION_FACTS } from './consultations';
+import { CONSULTATIONS, CONSULTATION_FACTS, CONSULTATION_INTRO } from './consultations';
 import LeadForm from './LeadForm';
 import styles from './ContactPage.module.css';
 
@@ -41,10 +41,7 @@ export default function ContactPage({ content }) {
           <div>
             <p className={styles.eyebrow}>CONTACT · CONSULTATIONS</p>
             <h1 className={styles.title} id="contact-title">Book a consultation with me</h1>
-            <p className={styles.intro}>
-              A one-on-one video call with me on your business, leadership or family
-              business questions. Pick a length, choose a time that suits you and pay securely online.
-            </p>
+            <p className={styles.intro}>{CONSULTATION_INTRO}</p>
 
             {/* One card per option: length, price, one line, button. The text here
                 is in the first person (client request, December 2026). */}

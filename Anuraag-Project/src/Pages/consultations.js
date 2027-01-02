@@ -26,5 +26,12 @@ export const CONSULTATIONS = [
   }
 ];
 
+// The text under the "Book a consultation with me" heading on the Contact
+// page. Kept here so the page and its Service schema for Google
+// (vite-plugin-page-files.js) always say the same thing.
+export const CONSULTATION_INTRO =
+  'A one-on-one video call with me on your business, leadership or family business questions. ' +
+  'Pick a length, choose a time that suits you and pay securely online.';
+
 // The small print under the booking options.
 export const CONSULTATION_FACTS = ['Video call on Google Meet', 'Secure payment by Stripe', 'Prices in USD'];
