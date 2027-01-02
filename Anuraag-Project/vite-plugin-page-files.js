@@ -39,12 +39,21 @@ const DESCRIPTIONS = {
 // Each Service below names him as its provider by this id.
 const PERSON_ID = `${SITE}/#person`;
 
+// The address of an inner page, with the trailing slash ("/speaking/").
+// GitHub Pages serves each page from its folder (dist/speaking/index.html)
+// and redirects "/speaking" to "/speaking/", so the slash form is the one that
+// opens directly (200). Canonical tags, og:url, the sitemap and the schema all
+// use it (January 2027). Internal links keep the short form.
+function pageUrl(address) {
+  return address === '' ? `${SITE}/` : `${SITE}/${address}/`;
+}
+
 // Service schema (structured data for Google, January 2027) for the pages
 // that offer a service. Every text comes from what the page itself shows
 // (pageContent.js, consultations.js), so the schema never says something the
 // visitor cannot read. Returns null for pages without a service.
 function serviceSchemaFor(address) {
-  const url = `${SITE}/${address}`;
+  const url = pageUrl(address);
   const content = PAGE_CONTENT[address] || {};
   const base = {
     '@context': 'https://schema.org',
@@ -189,7 +198,7 @@ export default function pageFilesPlugin() {
       for (const [address, { page, title }] of Object.entries(PAGES)) {
         if (address === '' || page === 'event') continue;
 
-        const url = `${SITE}/${address}`;
+        const url = pageUrl(address);
         const safeTitle = escapeHtml(title);
         const description = escapeHtml(DESCRIPTIONS[address] || '');
 
@@ -228,7 +237,7 @@ export default function pageFilesPlugin() {
       // Job 2: sitemap.xml with every page, dated today.
       const today = new Date().toISOString().slice(0, 10);
       const urls = Object.keys(PAGES).map((address) => {
-        const loc = address === '' ? `${SITE}/` : `${SITE}/${address}`;
+        const loc = pageUrl(address);
         return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${today}</lastmod>\n  </url>`;
       });
       const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`;
